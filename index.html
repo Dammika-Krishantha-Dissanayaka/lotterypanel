@@ -213,7 +213,30 @@ body{background:radial-gradient(circle at 8% 12%,rgba(0,183,255,.25),transparent
 .pdf-actions .action-btn.view{background:linear-gradient(120deg,#2c6dff,#8144ed)}
 .pdf-actions .action-btn.download{background:linear-gradient(120deg,#08b77c,#25e8ae)}
 .date-picker-container{border-color:rgba(57,214,255,.45);background:linear-gradient(135deg,rgba(20,59,130,.7),rgba(29,25,84,.85))}
-@media(max-width:520px){.results-banner span{float:none;display:block;margin-top:5px}.image-actions .small-btn{font-size:12px}}
+.pdf-actions .action-btn.print{background:linear-gradient(120deg,#f59e0b,#ffcf40);color:#1d1300}
+.image-actions .small-btn.print{background:linear-gradient(125deg,#f59e0b,#ffd24c);border:1px solid #ffe488;color:#1d1300}
+.pdf-actions,.image-actions{flex-wrap:wrap}
+.image-preview{position:relative;display:flex;align-items:center;justify-content:center}
+.image-preview img{-webkit-user-drag:none;user-select:none}
+.thumb-loader{display:flex;flex-direction:column;align-items:center;gap:8px;color:#8fa6cb;font-size:11px;padding:16px;text-align:center}
+.thumb-loader .mini-spin{width:26px;height:26px;border:3px solid rgba(255,255,255,.12);border-top-color:var(--cyan);border-radius:50%;animation:spin .8s linear infinite}
+.modal-header{gap:10px;flex-wrap:wrap}
+.modal-title-wrap{display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px;min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.modal-header-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.modal-action-btn{border:0;border-radius:10px;padding:7px 12px;font-size:12px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:.2s}
+.modal-action-btn.dl{background:linear-gradient(120deg,#08b77c,#25e8ae);color:#05251d}
+.modal-action-btn.pr{background:linear-gradient(120deg,#f59e0b,#ffd24c);color:#1d1300}
+.modal-action-btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.secure-viewer-body{height:calc(100% - 60px);overflow:auto;padding:16px;background:#040d1f;display:flex;flex-direction:column;align-items:center;gap:16px;-webkit-overflow-scrolling:touch;user-select:none}
+.secure-viewer-page{width:100%;max-width:920px;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 12px 34px rgba(0,0,0,.45)}
+.secure-viewer-page img{width:100%;height:auto;display:block;-webkit-user-drag:none;user-select:none}
+.secure-viewer-badge{font-size:11px;color:#93c5fd;background:rgba(40,215,255,.10);border:1px solid rgba(40,215,255,.25);padding:6px 12px;border-radius:999px;display:inline-flex;align-items:center;gap:6px}
+.watermark-overlay{display:none;position:fixed;inset:0;z-index:2500;background:rgba(2,8,23,.82);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:20px}
+.watermark-overlay.active{display:flex}
+.watermark-box{background:linear-gradient(145deg,#0d2552,#07152f);border:1px solid rgba(40,215,255,.35);border-radius:20px;padding:24px 28px;text-align:center;max-width:340px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.watermark-box p{color:#e6f1ff;font-weight:700;font-size:14px;margin-top:4px}
+.watermark-box small{display:block;color:#94a9c9;font-size:11px;margin-top:6px}
+@media(max-width:520px){.results-banner span{float:none;display:block;margin-top:5px}.image-actions .small-btn{font-size:11px;padding:9px 8px}.modal-content{width:97%;height:94%;margin:3% auto}.modal-action-btn span{display:none}}
 </style>
 </head>
 <body>
@@ -234,7 +257,6 @@ body{background:radial-gradient(circle at 8% 12%,rgba(0,183,255,.25),transparent
       <strong>ඔබේ පැනලය අක්‍රීය වෙලාද</strong>
       <span>වලන්ගු කාල සීමාව අවසන් වු පසු ඔබේ ගිණුම ස්වයංක්‍රීයවම ක්‍රියා විරහිත වෙයි. සේවා ගාස්තු ලෙස රුපියල් 500ක් හෝ කැමති මුදලක් ගෙවා රිසිට් පත වට්සැප් එවන්න. මුදල් ගෙවන තැන දුරකථන අංකය ටයිප් කරන්න. ක්ෂණික සක්‍රිය කිරීම් සදහා නෝමල් කෝල් එකක් ගන්න. 0777325563 (දම්මික ක්‍රිෂාන්ත දිසානායක-ආඩිඅම්බලම) ❤️</span>
       <strong>HNB-Katunayake - 049020288036 - DMDK DISSANAYAKA</strong>
-      <strong>2026-12-30 දිනෙන් පසු කාලය සදහා මුදල් ගෙවීමෙන් වලකින්න. 2026-12-30 දිනෙන් පසු මෙම පැනලය ක්‍රියා විරහිත කරනු ලැබේ.</strong>
       <strong>මෙම ප්‍රතිපල සටහන් සදහා ලොතරයි මණ්ඩල හෝ මා විසින් වග කියනු නොලැබේ. ප්‍රසිද්ධියට පත් කිරීමට පෙර නිරවද්‍යතාවය පරික්ෂා කර ගන්න</strong>
     </div>
     <button class="notice-close" onclick="document.getElementById('welcomeNotice').remove()" aria-label="Close">
@@ -295,13 +317,39 @@ body{background:radial-gradient(circle at 8% 12%,rgba(0,183,255,.25),transparent
 <footer><i class="fas fa-shield-halved"></i> KRISHAN LOTTERY SYSTEM • ආරක්ෂිත ප්‍රවේශය • රු. 500/මාසය</footer>
 </div>
 
-<div id="pdfModal" class="modal"><div class="modal-content"><div class="modal-header"><span id="modalTitle">PDF Viewer</span><button class="modal-close" onclick="closePDFModal()">&times;</button></div><div class="modal-body"><iframe id="pdfFrame" src=""></iframe></div></div></div>
+<div id="pdfModal" class="modal" oncontextmenu="return false;">
+  <div class="modal-content">
+    <div class="modal-header">
+      <div class="modal-title-wrap" id="modalTitle"><i class="fas fa-shield-halved"></i> ආරක්ෂිත ප්‍රතිඵල දසුන</div>
+      <div class="modal-header-actions">
+        <button id="modalDownloadBtn" class="modal-action-btn dl" type="button"><i class="fas fa-download"></i> <span>බාගන්න</span></button>
+        <button id="modalPrintBtn" class="modal-action-btn pr" type="button"><i class="fas fa-print"></i> <span>Print</span></button>
+        <button class="modal-close" onclick="closePDFModal()" aria-label="Close">&times;</button>
+      </div>
+    </div>
+    <div id="secureViewerBody" class="secure-viewer-body"></div>
+  </div>
+</div>
+
+<div id="watermarkOverlay" class="watermark-overlay">
+  <div class="watermark-box">
+    <div class="spinner"></div>
+    <p id="watermarkOverlayText">ආරක්ෂිත ගොනුව සකසමින්...</p>
+    <small>කරුණාකර මොහොතක් රැඳී සිටින්න</small>
+  </div>
+</div>
 
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js"></script>
+    <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
     <script>
+        if (window.pdfjsLib) {
+            pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+        }
+
         const firebaseConfig = {
             apiKey: "AIzaSyDIvLPukOF4T1p0DOkXjXQ-y-9mWME5QXw",
             authDomain: "krishanlotterysystem.firebaseapp.com",
@@ -317,9 +365,492 @@ body{background:radial-gradient(circle at 8% 12%,rgba(0,183,255,.25),transparent
         let currentUserData = null, currentSelectedDate = new Date();
         const MAX_DEVICES = 2;
 
+        // ==================== SECURE WATERMARK & AUDIT ENGINE ====================
+        const secureFileRegistry = new Map();
+        const watermarkedCache = new Map();
+        const watermarkPendingPromises = new Map();
+        let activeModalFileKey = null;
+
+        function escapeHtml(str) {
+            return String(str || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        }
+
+        function showWatermarkOverlay(message) {
+            const overlay = document.getElementById('watermarkOverlay');
+            const textEl = document.getElementById('watermarkOverlayText');
+            if (textEl) textEl.textContent = message || 'ආරක්ෂිත ගොනුව සකසමින්...';
+            if (overlay) overlay.classList.add('active');
+        }
+
+        function hideWatermarkOverlay() {
+            const overlay = document.getElementById('watermarkOverlay');
+            if (overlay) overlay.classList.remove('active');
+        }
+
+        function getCurrentWatermarkInfo() {
+            const u = currentUserData || {};
+            const uid = u.docId || u.uid || (auth.currentUser ? auth.currentUser.uid : '');
+            const regNo = (u.registrationNo || u.regNo || '').toString().trim();
+            const phone = (u.phone || '').toString().trim();
+            const fullName = (u.fullName || '').toString().trim();
+            return { uid, regNo, phone, fullName };
+        }
+
+        function buildStealthTag(info) {
+            const cleanReg = (info.regNo || '').trim();
+            const cleanPhone = (info.phone || '').trim();
+            if (cleanReg && cleanPhone) return `KLS·${cleanReg}·${cleanPhone}`;
+            if (cleanReg) return `KLS·${cleanReg}`;
+            if (cleanPhone) return `KLS·${cleanPhone}`;
+            if (info.uid) return `KLS·${info.uid.substring(0, 8).toUpperCase()}`;
+            return 'KLS·WEB';
+        }
+
+        function inferWebFileType(name, kind) {
+            if (kind === 'image') return 'WEB · Image';
+            const lower = (name || '').toLowerCase();
+            if (lower.includes('2in1') || lower.includes('2-in-1') || lower.includes('2_in_1')) return 'WEB · 2-in-1 PDF';
+            if (lower.includes('a4')) return 'WEB · A4 PDF';
+            return 'WEB · PDF';
+        }
+
+        function logResultAccess(fileType, action, fileName) {
+            try {
+                const info = getCurrentWatermarkInfo();
+                db.collection('result_access_logs').add({
+                    userId: info.uid,
+                    regNo: info.regNo,
+                    fullName: info.fullName,
+                    phone: info.phone,
+                    stealthTag: buildStealthTag(info),
+                    resultDate: formatDate(currentSelectedDate),
+                    fileType: fileType,
+                    action: action,
+                    source: 'WEB',
+                    fileName: fileName || '',
+                    timestamp: firebase.firestore.FieldValue.serverTimestamp()
+                }).catch(err => console.warn('Audit log skipped:', err));
+            } catch (e) {
+                console.warn('Audit log error:', e);
+            }
+        }
+
+        /**
+         * Matches Android ResultSecurityHelper.drawStealthWatermark pixel-for-pixel:
+         * 1. Top-Right inner margin (3% inset) - horizontal bold monospace (~35% gray + white halo)
+         * 2. Bottom-Left inner margin (3% inset) - horizontal bold monospace (~35% gray + white halo)
+         * 3. Exact Center (0° horizontal, no tilt) - subtle bold monospace (~24% gray + white halo)
+         */
+        function drawStealthWatermark(ctx, width, height, info) {
+            const tag = buildStealthTag(info);
+            const w = width;
+            const h = height;
+
+            ctx.save();
+            ctx.lineJoin = 'round';
+            ctx.miterLimit = 2;
+
+            // --- 1 & 2: Subtle Corner Micro-Tags (Fixed Admin Secret Spots) ---
+            const cornerTextSize = Math.max(13, Math.min(26, w * 0.013));
+            ctx.font = `bold ${cornerTextSize}px "Courier New", Courier, monospace`;
+            ctx.textBaseline = 'alphabetic';
+
+            const insetX = w * 0.030;
+            const topY = (h * 0.024) + cornerTextSize;
+            const bottomY = h * 0.976;
+
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.333)';
+            ctx.lineWidth = Math.max(cornerTextSize * 0.14, 1.6);
+            ctx.fillStyle = 'rgba(90, 90, 90, 0.345)';
+
+            // Spot #1: Top-Right inner margin
+            ctx.textAlign = 'right';
+            ctx.strokeText(tag, w - insetX, topY);
+            ctx.fillText(tag, w - insetX, topY);
+
+            // Spot #2: Bottom-Left inner margin
+            ctx.textAlign = 'left';
+            ctx.strokeText(tag, insetX, bottomY);
+            ctx.fillText(tag, insetX, bottomY);
+
+            // --- 3: Straight Horizontal Center Backup (Survives edge cropping & WhatsApp compression) ---
+            const centerTextSize = Math.max(16, Math.min(36, w * 0.019));
+            ctx.font = `bold ${centerTextSize}px "Courier New", Courier, monospace`;
+            ctx.textAlign = 'center';
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.282)';
+            ctx.lineWidth = Math.max(centerTextSize * 0.14, 1.8);
+            ctx.fillStyle = 'rgba(95, 95, 95, 0.243)';
+
+            const centerX = w / 2;
+            const centerY = h * 0.50;
+            ctx.strokeText(tag, centerX, centerY);
+            ctx.fillText(tag, centerX, centerY);
+
+            ctx.restore();
+        }
+
+        async function fetchSecureBytes(url) {
+            let response;
+            try {
+                response = await fetch(url, { mode: 'cors', credentials: 'omit' });
+            } catch (netErr) {
+                const err = new Error('CORS_OR_NETWORK_ERROR');
+                err.isCorsLikely = true;
+                throw err;
+            }
+            if (!response.ok) {
+                throw new Error(`ගොනුව බාගත කිරීම අසාර්ථකයි (HTTP ${response.status})`);
+            }
+            return new Uint8Array(await response.arrayBuffer());
+        }
+
+        function loadImageFromBlob(blob) {
+            return new Promise((resolve, reject) => {
+                const tempUrl = URL.createObjectURL(blob);
+                const img = new Image();
+                img.onload = () => { URL.revokeObjectURL(tempUrl); resolve(img); };
+                img.onerror = () => { URL.revokeObjectURL(tempUrl); reject(new Error('පින්තූරය කියවීමට නොහැකි විය')); };
+                img.src = tempUrl;
+            });
+        }
+
+        function canvasToBlob(canvas, mimeType, quality) {
+            return new Promise((resolve, reject) => {
+                canvas.toBlob(blob => {
+                    if (blob) resolve(blob);
+                    else reject(new Error('ගොනුව සකස් කිරීම අසාර්ථකයි'));
+                }, mimeType, quality);
+            });
+        }
+
+        function sanitizeFileName(name) {
+            return String(name || 'result').replace(/[^a-zA-Z0-9._-]/g, '_');
+        }
+
+        async function createWatermarkedImage(item) {
+            const info = getCurrentWatermarkInfo();
+            const rawBytes = await fetchSecureBytes(item.url);
+            const rawBlob = new Blob([rawBytes]);
+            const img = await loadImageFromBlob(rawBlob);
+
+            const maxDim = 2400;
+            let targetW = img.naturalWidth || img.width;
+            let targetH = img.naturalHeight || img.height;
+            if (targetW > maxDim || targetH > maxDim) {
+                const ratio = Math.min(maxDim / targetW, maxDim / targetH);
+                targetW = Math.round(targetW * ratio);
+                targetH = Math.round(targetH * ratio);
+            }
+
+            const canvas = document.createElement('canvas');
+            canvas.width = targetW;
+            canvas.height = targetH;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, targetW, targetH);
+            ctx.drawImage(img, 0, 0, targetW, targetH);
+
+            drawStealthWatermark(ctx, targetW, targetH, info);
+
+            const outBlob = await canvasToBlob(canvas, 'image/jpeg', 0.92);
+            const outUrl = URL.createObjectURL(outBlob);
+            const baseName = sanitizeFileName(item.name.replace(/\.[^/.]+$/, ''));
+            return {
+                kind: 'image',
+                blob: outBlob,
+                blobUrl: outUrl,
+                previewUrls: [outUrl],
+                pageCount: 1,
+                downloadName: `KrishanLottery_${item.folder}_${baseName}.jpg`,
+                mimeType: 'image/jpeg'
+            };
+        }
+
+        async function createWatermarkedPdf(item) {
+            const info = getCurrentWatermarkInfo();
+            const rawBytes = await fetchSecureBytes(item.url);
+            const baseName = sanitizeFileName(item.name.replace(/\.pdf$/i, ''));
+            const downloadName = `KrishanLottery_${item.folder}_${baseName}.pdf`;
+
+            // Primary anti-tamper path: render each page to canvas via pdf.js, bake stealth watermark pixels,
+            // and rebuild crisp print-ready PDF with pdf-lib (impossible to strip watermark text in PDF editors!)
+            if (window.pdfjsLib && window.PDFLib) {
+                try {
+                    const loadingTask = pdfjsLib.getDocument({ data: rawBytes.slice() });
+                    const pdfDoc = await loadingTask.promise;
+                    const outPdf = await PDFLib.PDFDocument.create();
+                    const previewUrls = [];
+
+                    for (let pageNum = 1; pageNum <= pdfDoc.numPages; pageNum++) {
+                        const page = await pdfDoc.getPage(pageNum);
+                        const baseViewport = page.getViewport({ scale: 1.0 });
+                        const origW = Math.max(1, baseViewport.width);
+                        const origH = Math.max(1, baseViewport.height);
+
+                        const targetScale = Math.max(1.5, Math.min(2.5, 1654 / origW));
+                        let viewport = page.getViewport({ scale: targetScale });
+                        if (viewport.width > 2000 || viewport.height > 2800) {
+                            const capRatio = Math.min(2000 / viewport.width, 2800 / viewport.height);
+                            viewport = page.getViewport({ scale: targetScale * capRatio });
+                        }
+
+                        const canvas = document.createElement('canvas');
+                        canvas.width = Math.round(viewport.width);
+                        canvas.height = Math.round(viewport.height);
+                        const ctx = canvas.getContext('2d');
+                        ctx.fillStyle = '#ffffff';
+                        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                        await page.render({ canvasContext: ctx, viewport, intent: 'print' }).promise;
+                        drawStealthWatermark(ctx, canvas.width, canvas.height, info);
+
+                        const pageBlob = await canvasToBlob(canvas, 'image/jpeg', 0.91);
+                        previewUrls.push(URL.createObjectURL(pageBlob));
+
+                        const jpgBytes = new Uint8Array(await pageBlob.arrayBuffer());
+                        const embeddedImg = await outPdf.embedJpg(jpgBytes);
+                        const newPage = outPdf.addPage([origW, origH]);
+                        newPage.drawImage(embeddedImg, { x: 0, y: 0, width: origW, height: origH });
+                    }
+
+                    const pdfBytes = await outPdf.save();
+                    const pdfBlob = new Blob([pdfBytes], { type: 'application/pdf' });
+                    return {
+                        kind: 'pdf',
+                        blob: pdfBlob,
+                        blobUrl: URL.createObjectURL(pdfBlob),
+                        previewUrls,
+                        pageCount: pdfDoc.numPages,
+                        downloadName,
+                        mimeType: 'application/pdf'
+                    };
+                } catch (rasterErr) {
+                    console.warn('PDF raster watermark fallback triggered:', rasterErr);
+                }
+            }
+
+            // Fallback path: direct vector stealth watermark via pdf-lib if pdf.js is unavailable
+            if (!window.PDFLib) throw new Error('PDF ආරක්ෂක පුස්තකාලය පූරණය නොවීය');
+            const pdfDoc = await PDFLib.PDFDocument.load(rawBytes);
+            const font = await pdfDoc.embedFont(PDFLib.StandardFonts.CourierBold);
+            const tag = buildStealthTag(info);
+            const pages = pdfDoc.getPages();
+
+            pages.forEach(page => {
+                const { width: w, height: h } = page.getSize();
+                const cornerSize = Math.max(7, Math.min(13, w * 0.013));
+                const centerSize = Math.max(9, Math.min(18, w * 0.019));
+                const cornerWidth = font.widthOfTextAtSize(tag, cornerSize);
+                const centerWidth = font.widthOfTextAtSize(tag, centerSize);
+                const insetX = w * 0.030;
+
+                const drawHaloed = (text, x, y, size, grayOpacity, haloOpacity) => {
+                    const white = PDFLib.rgb(1, 1, 1);
+                    const gray = PDFLib.rgb(0.36, 0.36, 0.36);
+                    [[0.6, 0], [-0.6, 0], [0, 0.6], [0, -0.6]].forEach(([dx, dy]) => {
+                        page.drawText(text, { x: x + dx, y: y + dy, size, font, color: white, opacity: haloOpacity });
+                    });
+                    page.drawText(text, { x, y, size, font, color: gray, opacity: grayOpacity });
+                };
+
+                // Spot #1: Top-Right (PDF origin is bottom-left)
+                drawHaloed(tag, w - insetX - cornerWidth, h - (h * 0.024) - cornerSize, cornerSize, 0.35, 0.33);
+                // Spot #2: Bottom-Left
+                drawHaloed(tag, insetX, h * 0.024, cornerSize, 0.35, 0.33);
+                // Spot #3: Exact Center (0° horizontal)
+                drawHaloed(tag, (w - centerWidth) / 2, h * 0.50, centerSize, 0.24, 0.28);
+            });
+
+            const pdfBytes = await pdfDoc.save();
+            const pdfBlob = new Blob([pdfBytes], { type: 'application/pdf' });
+            return {
+                kind: 'pdf',
+                blob: pdfBlob,
+                blobUrl: URL.createObjectURL(pdfBlob),
+                previewUrls: [],
+                pageCount: pages.length,
+                downloadName,
+                mimeType: 'application/pdf'
+            };
+        }
+
+        async function ensureWatermarked(key) {
+            if (watermarkedCache.has(key)) return watermarkedCache.get(key);
+            if (watermarkPendingPromises.has(key)) return watermarkPendingPromises.get(key);
+
+            const item = secureFileRegistry.get(key);
+            if (!item) throw new Error('ගොනුව හමු නොවීය');
+
+            const promise = (async () => {
+                const res = item.kind === 'image'
+                    ? await createWatermarkedImage(item)
+                    : await createWatermarkedPdf(item);
+                watermarkedCache.set(key, res);
+                return res;
+            })().finally(() => {
+                watermarkPendingPromises.delete(key);
+            });
+
+            watermarkPendingPromises.set(key, promise);
+            return promise;
+        }
+
+        function handleSecurityError(err) {
+            console.error('Secure result error:', err);
+            if (err && err.isCorsLikely) {
+                alert('⚠️ ආරක්ෂිත Watermark සැකසීම සඳහා Firebase Storage හි CORS සැකසුම (CORS Policy) සක්‍රීය කළ යුතුය.\n\nකරුණාකර පරිපාලක වෙත දන්වන්න.');
+            } else {
+                alert('❌ ගොනුව සකස් කිරීම අසාර්ථකයි: ' + (err?.message || 'Unknown error'));
+            }
+        }
+
+        function clearSecureMediaCache() {
+            watermarkedCache.forEach(entry => {
+                if (entry.blobUrl) URL.revokeObjectURL(entry.blobUrl);
+                if (Array.isArray(entry.previewUrls)) {
+                    entry.previewUrls.forEach(u => { if (u !== entry.blobUrl) URL.revokeObjectURL(u); });
+                }
+            });
+            watermarkedCache.clear();
+            watermarkPendingPromises.clear();
+            secureFileRegistry.clear();
+            activeModalFileKey = null;
+        }
+
+        async function loadWatermarkedThumbnail(key, previewElId) {
+            const container = document.getElementById(previewElId);
+            if (!container) return;
+            try {
+                const wm = await ensureWatermarked(key);
+                if (!document.getElementById(previewElId)) return;
+                const safeAlt = escapeHtml(secureFileRegistry.get(key)?.name || 'Result');
+                container.innerHTML = `<img src="${wm.blobUrl}" alt="${safeAlt}" draggable="false" oncontextmenu="return false;" style="cursor:pointer" onclick="viewSecureFile('${key}')">`;
+            } catch (err) {
+                if (!document.getElementById(previewElId)) return;
+                container.innerHTML = `<div class="thumb-loader" style="cursor:pointer" onclick="viewSecureFile('${key}')"><i class="fas fa-shield-halved" style="font-size:32px;color:#ffd45a"></i><span>ආරක්ෂිත පින්තූරය බැලීමට ඔබන්න</span></div>`;
+            }
+        }
+
+        window.viewSecureFile = async function(key) {
+            const item = secureFileRegistry.get(key);
+            if (!item) return;
+            showWatermarkOverlay(item.kind === 'pdf' ? 'ආරක්ෂිත PDF ගොනුව සකසමින්...' : 'ආරක්ෂිත පින්තූරය සකසමින්...');
+            try {
+                const wm = await ensureWatermarked(key);
+                activeModalFileKey = key;
+                logResultAccess(inferWebFileType(item.name, item.kind), 'VIEW', item.name);
+
+                const icon = item.kind === 'pdf' ? 'fa-file-pdf' : 'fa-image';
+                document.getElementById('modalTitle').innerHTML = `<i class="fas ${icon}"></i> ${escapeHtml(item.name)}`;
+
+                const dlBtn = document.getElementById('modalDownloadBtn');
+                const prBtn = document.getElementById('modalPrintBtn');
+                dlBtn.onclick = () => downloadSecureFile(key);
+                prBtn.onclick = () => printSecureFile(key);
+
+                const body = document.getElementById('secureViewerBody');
+                if (wm.previewUrls && wm.previewUrls.length > 0) {
+                    let html = `<div class="secure-viewer-badge"><i class="fas fa-shield-halved"></i> ආරක්ෂිත දසුන • පිටු ${wm.pageCount}</div>`;
+                    wm.previewUrls.forEach((pUrl, idx) => {
+                        html += `<div class="secure-viewer-page"><img src="${pUrl}" alt="Page ${idx + 1}" draggable="false" oncontextmenu="return false;"></div>`;
+                    });
+                    body.innerHTML = html;
+                } else {
+                    body.innerHTML = `<iframe src="${wm.blobUrl}" style="width:100%;height:100%;border:0;border-radius:10px;background:#fff"></iframe>`;
+                }
+                document.getElementById('pdfModal').style.display = 'block';
+            } catch (err) {
+                handleSecurityError(err);
+            } finally {
+                hideWatermarkOverlay();
+            }
+        };
+
+        window.downloadSecureFile = async function(key) {
+            const item = secureFileRegistry.get(key);
+            if (!item) return;
+            showWatermarkOverlay('ආරක්ෂිත ගොනුව බාගත කිරීමට සකසමින්...');
+            try {
+                const wm = await ensureWatermarked(key);
+                logResultAccess(inferWebFileType(item.name, item.kind), 'DOWNLOAD', item.name);
+
+                const a = document.createElement('a');
+                a.href = wm.blobUrl;
+                a.download = wm.downloadName;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+            } catch (err) {
+                handleSecurityError(err);
+            } finally {
+                hideWatermarkOverlay();
+            }
+        };
+
+        window.printSecureFile = async function(key) {
+            const item = secureFileRegistry.get(key);
+            if (!item) return;
+            showWatermarkOverlay('ආරක්ෂිත ගොනුව Print සඳහා සකසමින්...');
+            try {
+                const wm = await ensureWatermarked(key);
+                logResultAccess(inferWebFileType(item.name, item.kind), 'PRINT', item.name);
+
+                const oldFrame = document.getElementById('securePrintFrame');
+                if (oldFrame) oldFrame.remove();
+
+                const printFrame = document.createElement('iframe');
+                printFrame.id = 'securePrintFrame';
+                printFrame.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden;';
+                document.body.appendChild(printFrame);
+
+                if (wm.previewUrls && wm.previewUrls.length > 0) {
+                    const doc = printFrame.contentWindow.document;
+                    const pagesHtml = wm.previewUrls.map(u => `<div class="print-page"><img src="${u}"></div>`).join('');
+                    doc.open();
+                    doc.write(`<!DOCTYPE html><html><head><title>${escapeHtml(wm.downloadName)}</title><style>
+                        @page { size: auto; margin: 5mm; }
+                        * { margin: 0; padding: 0; box-sizing: border-box; }
+                        html, body { background: #fff; width: 100%; }
+                        .print-page { width: 100%; page-break-after: always; break-after: page; display: flex; align-items: center; justify-content: center; }
+                        .print-page:last-child { page-break-after: auto; break-after: auto; }
+                        .print-page img { width: 100%; height: auto; max-height: 98vh; object-fit: contain; display: block; }
+                    </style></head><body>${pagesHtml}</body></html>`);
+                    doc.close();
+
+                    const imgs = Array.from(doc.querySelectorAll('img'));
+                    await Promise.all(imgs.map(img => img.complete ? Promise.resolve() : new Promise(res => { img.onload = res; img.onerror = res; })));
+
+                    setTimeout(() => {
+                        try {
+                            printFrame.contentWindow.focus();
+                            printFrame.contentWindow.print();
+                        } catch (e) {
+                            alert('❌ Print කවුළුව විවෘත කිරීමට නොහැකි විය. කරුණාකර ගොනුව බාගත කර Print කරන්න.');
+                        }
+                    }, 150);
+                } else {
+                    printFrame.onload = () => {
+                        setTimeout(() => {
+                            try {
+                                printFrame.contentWindow.focus();
+                                printFrame.contentWindow.print();
+                            } catch (e) {
+                                window.open(wm.blobUrl, '_blank');
+                            }
+                        }, 250);
+                    };
+                    printFrame.src = wm.blobUrl;
+                }
+            } catch (err) {
+                handleSecurityError(err);
+            } finally {
+                hideWatermarkOverlay();
+            }
+        };
+
         async function getUserIP() { try { const res = await fetch('https://api.ipify.org?format=json'); const data = await res.json(); return data.ip; } catch(e) { return 'unknown'; } }
         function getDeviceInfo() { const ua = navigator.userAgent; if (ua.includes('iPhone')) return 'iPhone'; if (ua.includes('Android')) return 'Android Phone'; if (ua.includes('Windows')) return 'Windows PC'; if (ua.includes('Mac')) return 'Mac Computer'; return 'Unknown Device'; }
-        function getDeviceFingerprint() { const ua = navigator.userAgent, screen = `${screen.width}x${screen.height}x${screen.colorDepth}`, timezone = Intl.DateTimeFormat().resolvedOptions().timeZone, language = navigator.language; return btoa(unescape(encodeURIComponent(`${ua}|${screen}|${timezone}|${language}`))).substring(0, 50); }
+        function getDeviceFingerprint() { const ua = navigator.userAgent, scr = `${window.screen.width}x${window.screen.height}x${window.screen.colorDepth}`, timezone = Intl.DateTimeFormat().resolvedOptions().timeZone, language = navigator.language; return btoa(unescape(encodeURIComponent(`${ua}|${scr}|${timezone}|${language}`))).substring(0, 50); }
         function copyToClipboard(text) { navigator.clipboard.writeText(text); alert('✅ පිටපත් කරන ලදී!'); }
         window.switchTab = function(tab) { document.querySelectorAll('.tab').forEach(t => t.classList.remove('active')); document.querySelectorAll('.form-container').forEach(f => f.classList.remove('active')); if(tab === 'login') { document.querySelector('.tab:first-child').classList.add('active'); document.getElementById('loginForm').classList.add('active'); } else { document.querySelector('.tab:last-child').classList.add('active'); document.getElementById('registerForm').classList.add('active'); } };
         function generateRegistrationNo() { return 'KLSC' + Math.floor(Math.random() * 10000).toString().padStart(4, '0'); }
@@ -433,10 +964,10 @@ body{background:radial-gradient(circle at 8% 12%,rgba(0,183,255,.25),transparent
             document.getElementById('authSection').style.display = 'none';
             document.getElementById('dashboardView').style.display = 'block';
             document.getElementById('mainNav').style.display = 'flex';
-            document.getElementById('welcomeUser').innerHTML = `<i class="fas fa-user-circle"></i> ආයුබෝවන්, ${userData.fullName}`;
-            document.getElementById('userPhoneText').innerHTML = `<i class="fas fa-phone"></i> ${phone}`;
+            document.getElementById('welcomeUser').innerHTML = `<i class="fas fa-user-circle"></i> ආයුබෝවන්, ${escapeHtml(userData.fullName)}`;
+            document.getElementById('userPhoneText').innerHTML = `<i class="fas fa-phone"></i> ${escapeHtml(phone)}`;
             const lastSession = sessions?.slice(-1)[0];
-            if(lastSession) document.getElementById('sessionInfo').innerHTML = `<i class="fas fa-desktop"></i> අවසන් පිවිසීම: ${new Date(lastSession.loggedInAt).toLocaleString()} සිට <i class="fas fa-map-marker-alt"></i> ${lastSession.ip}`;
+            if(lastSession) document.getElementById('sessionInfo').innerHTML = `<i class="fas fa-desktop"></i> අවසන් පිවිසීම: ${new Date(lastSession.loggedInAt).toLocaleString()} සිට <i class="fas fa-map-marker-alt"></i> ${escapeHtml(lastSession.ip)}`;
             const deviceCount = activeDevices?.length || 0;
             document.getElementById('deviceInfo').innerHTML = `<i class="fas fa-mobile-alt"></i> Active Devices: ${deviceCount}/${MAX_DEVICES}`;
             
@@ -501,6 +1032,7 @@ body{background:radial-gradient(circle at 8% 12%,rgba(0,183,255,.25),transparent
         window.loadCurrentContent = async function() { await loadContentByDate(formatDate(currentSelectedDate), document.getElementById('contentType').value); };
         
         async function loadContentByDate(folder, contentType) {
+            clearSecureMediaCache();
             const pdfDiv = document.getElementById('pdfList'), imgDiv = document.getElementById('imageList');
             const sections = document.querySelectorAll('.section');
             if(contentType === 'pdf') { sections[0].style.display = 'block'; sections[1].style.display = 'none'; }
@@ -509,16 +1041,84 @@ body{background:radial-gradient(circle at 8% 12%,rgba(0,183,255,.25),transparent
             if(contentType !== 'images') pdfDiv.innerHTML = '<div class="loading"><div class="spinner"></div><p>Loading PDFs...</p></div>';
             if(contentType !== 'pdf') imgDiv.innerHTML = '<div class="loading"><div class="spinner"></div><p>Loading Images...</p></div>';
             try {
-                const result = await storage.ref('results/' + folder).listAll(); let pdfs = [], images = [];
-                for(const item of result.items) { const url = await item.getDownloadURL(); if(item.name.endsWith('.pdf')) pdfs.push({ name: item.name, url }); else if(item.name.match(/\.(jpg|jpeg|png|gif|webp)$/i)) images.push({ name: item.name, url }); }
-                if(contentType !== 'images') { if(pdfs.length) { pdfDiv.innerHTML = '<div class="pdf-grid"></div>'; pdfs.forEach(p => { pdfDiv.querySelector('.pdf-grid').innerHTML += `<div class="pdf-card"><div class="pdf-preview"><i class="fas fa-file-pdf"></i></div><div class="pdf-info"><div class="pdf-name">${p.name}</div><div class="pdf-actions"><button class="action-btn view" onclick="viewPDF('${p.url}','${p.name}')"><i class="fas fa-eye"></i> බලන්න</button><a href="${p.url}" download class="action-btn download"><i class="fas fa-download"></i> බාගන්න</a></div></div></div>`; }); } else pdfDiv.innerHTML = '<div class="empty-state"><div class="emoji">📂</div><p>PDF ගොනු නොමැත</p></div>'; }
-                if(contentType !== 'pdf') { if(images.length) { imgDiv.innerHTML = '<div class="image-grid"></div>'; images.forEach(i => { imgDiv.querySelector('.image-grid').innerHTML += `<div class="image-card"><div class="image-preview"><img src="${i.url}" alt="${i.name}"></div><div class="image-info"><div class="image-name">${i.name}</div><div class="image-actions"><a href="${i.url}" target="_blank" class="small-btn view"><i class="fas fa-eye"></i> බලන්න</a><a href="${i.url}" download class="small-btn download"><i class="fas fa-download"></i> බාගන්න</a></div></div></div>`; }); } else imgDiv.innerHTML = '<div class="empty-state"><div class="emoji">🖼️</div><p>පින්තූර නොමැත</p></div>'; }
-            } catch(e) { if(contentType !== 'images') pdfDiv.innerHTML = '<div class="empty-state"><div class="emoji">📅</div><p>අන්තර්ගතයක් නොමැත</p></div>'; if(contentType !== 'pdf') imgDiv.innerHTML = '<div class="empty-state"><div class="emoji">📅</div><p>අන්තර්ගතයක් නොමැත</p></div>'; }
+                const result = await storage.ref('results/' + folder).listAll();
+                let pdfs = [], images = [];
+                for(const item of result.items) {
+                    const url = await item.getDownloadURL();
+                    if(item.name.toLowerCase().endsWith('.pdf')) pdfs.push({ name: item.name, url });
+                    else if(item.name.match(/\.(jpg|jpeg|png|gif|webp)$/i)) images.push({ name: item.name, url });
+                }
+
+                if(contentType !== 'images') {
+                    if(pdfs.length) {
+                        pdfDiv.innerHTML = '<div class="pdf-grid"></div>';
+                        const grid = pdfDiv.querySelector('.pdf-grid');
+                        pdfs.forEach((p, idx) => {
+                            const key = `pdf_${idx}`;
+                            secureFileRegistry.set(key, { name: p.name, url: p.url, kind: 'pdf', folder });
+                            grid.innerHTML += `
+                                <div class="pdf-card" oncontextmenu="return false;">
+                                    <div class="pdf-preview" style="cursor:pointer" onclick="viewSecureFile('${key}')"><i class="fas fa-file-pdf"></i></div>
+                                    <div class="pdf-info">
+                                        <div class="pdf-name">${escapeHtml(p.name)}</div>
+                                        <div class="pdf-actions">
+                                            <button type="button" class="action-btn view" onclick="viewSecureFile('${key}')"><i class="fas fa-eye"></i> බලන්න</button>
+                                            <button type="button" class="action-btn download" onclick="downloadSecureFile('${key}')"><i class="fas fa-download"></i> බාගන්න</button>
+                                            <button type="button" class="action-btn print" onclick="printSecureFile('${key}')"><i class="fas fa-print"></i> Print</button>
+                                        </div>
+                                    </div>
+                                </div>`;
+                        });
+                    } else {
+                        pdfDiv.innerHTML = '<div class="empty-state"><div class="emoji">📂</div><p>PDF ගොනු නොමැත</p></div>';
+                    }
+                }
+
+                if(contentType !== 'pdf') {
+                    if(images.length) {
+                        imgDiv.innerHTML = '<div class="image-grid"></div>';
+                        const grid = imgDiv.querySelector('.image-grid');
+                        images.forEach((i, idx) => {
+                            const key = `img_${idx}`;
+                            const previewId = `img_prev_${idx}`;
+                            secureFileRegistry.set(key, { name: i.name, url: i.url, kind: 'image', folder });
+                            grid.innerHTML += `
+                                <div class="image-card" oncontextmenu="return false;">
+                                    <div class="image-preview" id="${previewId}">
+                                        <div class="thumb-loader"><div class="mini-spin"></div><span>ආරක්ෂිත පෙරදසුන...</span></div>
+                                    </div>
+                                    <div class="image-info">
+                                        <div class="image-name">${escapeHtml(i.name)}</div>
+                                        <div class="image-actions">
+                                            <button type="button" class="small-btn view" onclick="viewSecureFile('${key}')"><i class="fas fa-eye"></i> බලන්න</button>
+                                            <button type="button" class="small-btn download" onclick="downloadSecureFile('${key}')"><i class="fas fa-download"></i> බාගන්න</button>
+                                            <button type="button" class="small-btn print" onclick="printSecureFile('${key}')"><i class="fas fa-print"></i> Print</button>
+                                        </div>
+                                    </div>
+                                </div>`;
+                        });
+                        // Render watermarked thumbnails asynchronously so raw image URL is never placed in DOM
+                        images.forEach((_, idx) => loadWatermarkedThumbnail(`img_${idx}`, `img_prev_${idx}`));
+                    } else {
+                        imgDiv.innerHTML = '<div class="empty-state"><div class="emoji">🖼️</div><p>පින්තූර නොමැත</p></div>';
+                    }
+                }
+            } catch(e) {
+                if(contentType !== 'images') pdfDiv.innerHTML = '<div class="empty-state"><div class="emoji">📅</div><p>අන්තර්ගතයක් නොමැත</p></div>';
+                if(contentType !== 'pdf') imgDiv.innerHTML = '<div class="empty-state"><div class="emoji">📅</div><p>අන්තර්ගතයක් නොමැත</p></div>';
+            }
         }
 
-        window.viewPDF = function(url, name) { document.getElementById('modalTitle').innerHTML = `<i class="fas fa-file-pdf"></i> ${name}`; document.getElementById('pdfFrame').src = url; document.getElementById('pdfModal').style.display = 'block'; };
-        window.closePDFModal = function() { document.getElementById('pdfModal').style.display = 'none'; document.getElementById('pdfFrame').src = ''; };
-        window.logout = async function() { await auth.signOut(); location.reload(); };
+        window.closePDFModal = function() {
+            document.getElementById('pdfModal').style.display = 'none';
+            document.getElementById('secureViewerBody').innerHTML = '';
+            activeModalFileKey = null;
+        };
+        window.logout = async function() {
+            clearSecureMediaCache();
+            await auth.signOut();
+            location.reload();
+        };
         
         auth.onAuthStateChanged(async (user) => { if(user) { const email = user.email; if(email && email.includes('@lottery.com')) { const phone = email.replace('@lottery.com', ''); const userQuery = await db.collection('users').where('phone', '==', phone).get(); if(!userQuery.empty) { const u = userQuery.docs[0].data(); currentUserData = { ...u, docId: userQuery.docs[0].id }; if(u.status === 'approved' && u.expiryDate && new Date() > u.expiryDate.toDate()) { await db.collection('users').doc(currentUserData.docId).update({ status: 'expired' }); u.status = 'expired'; } showDashboard(u, phone, u.sessions || [], u.activeDevices || []); } } } });
     </script>
