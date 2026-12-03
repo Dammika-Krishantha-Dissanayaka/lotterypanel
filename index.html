@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 <title>KRISHAN LOTTERY SYSTEM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
 :root{
@@ -237,6 +240,298 @@ body{background:radial-gradient(circle at 8% 12%,rgba(0,183,255,.25),transparent
 .watermark-box p{color:#e6f1ff;font-weight:700;font-size:14px;margin-top:4px}
 .watermark-box small{display:block;color:#94a9c9;font-size:11px;margin-top:6px}
 @media(max-width:520px){.results-banner span{float:none;display:block;margin-top:5px}.image-actions .small-btn{font-size:11px;padding:9px 8px}.modal-content{width:97%;height:94%;margin:3% auto}.modal-action-btn span{display:none}}
+
+/* ==================== MODERN UI ENHANCEMENTS (TYPOGRAPHY, GLASSMORPHISM, BANK CARD, ANIMATIONS) ==================== */
+body, button, input, textarea, select{
+  font-family:'Noto Sans Sinhala','Plus Jakarta Sans','Segoe UI',Roboto,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+body{
+  position:relative;
+  overflow-x:hidden;
+  line-height:1.6;
+}
+/* Subtle Animated Ambient Glow Orbs */
+body::before, body::after{
+  content:"";
+  position:fixed;
+  border-radius:50%;
+  pointer-events:none;
+  z-index:-1;
+  filter:blur(90px);
+  opacity:.42;
+}
+body::before{
+  width:460px;height:460px;
+  top:-130px;left:-120px;
+  background:radial-gradient(circle,rgba(48,229,255,.45),rgba(23,105,255,.18) 55%,transparent 72%);
+  animation:klsAmbientFloatA 16s ease-in-out infinite alternate;
+}
+body::after{
+  width:420px;height:420px;
+  bottom:-140px;right:-100px;
+  background:radial-gradient(circle,rgba(255,212,90,.36),rgba(177,70,233,.20) 55%,transparent 72%);
+  animation:klsAmbientFloatB 20s ease-in-out infinite alternate;
+}
+@keyframes klsAmbientFloatA{
+  0%{transform:translate(0,0) scale(1)}
+  50%{transform:translate(45px,35px) scale(1.08)}
+  100%{transform:translate(15px,65px) scale(.96)}
+}
+@keyframes klsAmbientFloatB{
+  0%{transform:translate(0,0) scale(1)}
+  50%{transform:translate(-45px,-30px) scale(1.1)}
+  100%{transform:translate(-15px,-55px) scale(.95)}
+}
+@keyframes klsFadeUp{
+  from{opacity:0;transform:translateY(14px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* Enhanced Glassmorphism + Refined Gold & Blue Borders */
+.card{
+  background:linear-gradient(165deg,rgba(11,30,68,.78),rgba(6,17,42,.88));
+  backdrop-filter:blur(24px) saturate(140%);
+  -webkit-backdrop-filter:blur(24px) saturate(140%);
+  border:1px solid rgba(110,198,255,.26);
+  box-shadow:
+    0 26px 75px rgba(0,0,0,.52),
+    0 0 0 1px rgba(255,216,102,.12) inset,
+    0 1px 0 rgba(255,255,255,.16) inset;
+  animation:klsFadeUp .55s cubic-bezier(.22,1,.36,1) both;
+}
+.card-header{
+  background:linear-gradient(130deg,rgba(9,35,84,.92),rgba(19,58,136,.82) 55%,rgba(45,28,104,.85));
+  border-bottom:1px solid rgba(255,216,102,.22);
+}
+.premium-logo{
+  transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s ease;
+}
+.premium-logo:hover{
+  transform:translateY(-3px) scale(1.03);
+  box-shadow:0 0 42px rgba(255,212,90,.36),0 18px 36px rgba(0,0,0,.38);
+}
+
+/* Smooth Hover & Entrance on Cards / Notice / Controls */
+.notice-card{
+  background:linear-gradient(135deg,rgba(255,212,90,.12),rgba(23,105,255,.10) 60%,rgba(255,183,213,.08));
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border:1px solid rgba(255,216,102,.32);
+  box-shadow:0 12px 32px rgba(0,0,0,.22),0 1px 0 rgba(255,255,255,.12) inset;
+  transition:transform .28s cubic-bezier(.22,1,.36,1),border-color .28s ease,box-shadow .28s ease;
+}
+.notice-card:hover{
+  transform:translateY(-2px);
+  border-color:rgba(255,220,108,.55);
+  box-shadow:0 16px 38px rgba(0,0,0,.30),0 0 24px rgba(255,212,90,.12);
+}
+.notice-copy-pill{
+  display:inline-flex;align-items:center;gap:5px;margin-left:6px;
+  padding:2px 9px;border-radius:999px;border:1px solid rgba(255,216,102,.45);
+  background:rgba(255,212,90,.16);color:#ffe48a;font-size:11px;font-weight:700;
+  cursor:pointer;vertical-align:middle;transition:all .22s ease;
+}
+.notice-copy-pill:hover{background:rgba(255,212,90,.30);color:#fff;transform:translateY(-1px)}
+.notice-copy-pill.copied{background:rgba(24,211,158,.24);border-color:rgba(24,211,158,.65);color:#7cf7cb}
+
+.form-container.active{animation:klsFadeUp .35s cubic-bezier(.22,1,.36,1) both}
+.user-bar,.subscription-card,.date-picker-container,.receipt-section,.payment-instructions{
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  transition:transform .28s cubic-bezier(.22,1,.36,1),border-color .28s ease,box-shadow .28s ease;
+}
+.user-bar:hover,.date-picker-container:hover{
+  border-color:rgba(64,216,255,.45);
+  box-shadow:0 16px 40px rgba(0,0,0,.28);
+}
+.pdf-card,.image-card{
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  transition:transform .28s cubic-bezier(.22,1,.36,1),border-color .28s ease,box-shadow .28s ease;
+  animation:klsFadeUp .42s cubic-bezier(.22,1,.36,1) both;
+}
+.pdf-card:hover{
+  transform:translateY(-5px);
+  border-color:rgba(255,216,102,.48);
+  box-shadow:0 18px 42px rgba(0,0,0,.36),0 0 24px rgba(48,229,255,.15);
+}
+.image-card:hover{
+  transform:translateY(-5px);
+  border-color:rgba(255,216,102,.48);
+  box-shadow:0 18px 42px rgba(0,0,0,.36),0 0 24px rgba(255,149,220,.16);
+}
+
+/* Smooth Button Micro-Interactions */
+.btn,.nav-btn,.action-btn,.small-btn,.tab,.copy-btn,.modal-action-btn{
+  transition:transform .22s cubic-bezier(.22,1,.36,1),box-shadow .22s ease,filter .22s ease,background .22s ease,border-color .22s ease;
+}
+.btn{
+  position:relative;overflow:hidden;
+}
+.btn::after{
+  content:"";position:absolute;top:0;left:-120%;width:70%;height:100%;
+  background:linear-gradient(110deg,transparent,rgba(255,255,255,.22),transparent);
+  transition:left .55s ease;pointer-events:none;
+}
+.btn:hover::after{left:140%}
+.btn:hover{
+  transform:translateY(-2px);
+  box-shadow:0 14px 32px rgba(23,105,255,.32);
+}
+.nav-btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(48,229,255,.16)}
+.input-field input:focus,.input-field textarea:focus{
+  border-color:rgba(255,216,102,.65);
+  box-shadow:0 0 0 3px rgba(48,229,255,.14),0 0 18px rgba(255,212,90,.12);
+}
+
+/* Password Show / Hide Eye Toggle */
+.password-wrapper{
+  position:relative;
+  display:flex;
+  align-items:center;
+}
+.password-wrapper input{
+  padding-right:46px;
+}
+.toggle-password-btn{
+  position:absolute;
+  right:8px;
+  top:50%;
+  transform:translateY(-50%);
+  width:34px;
+  height:34px;
+  border:0;
+  border-radius:10px;
+  background:rgba(255,255,255,.06);
+  color:#9fb8db;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:14px;
+  transition:background .2s ease,color .2s ease,transform .15s ease;
+}
+.toggle-password-btn:hover{
+  background:rgba(48,229,255,.18);
+  color:#fff;
+}
+.toggle-password-btn.visible{
+  color:var(--gold);
+  background:rgba(255,212,90,.14);
+}
+.toggle-password-btn:active{
+  transform:translateY(-50%) scale(.92);
+}
+
+/* Premium Bank Card UI */
+.bank-card{
+  position:relative;
+  overflow:hidden;
+  margin:16px 0;
+  padding:20px 20px 18px;
+  border-radius:20px;
+  background:linear-gradient(135deg,#0b2559 0%,#123a82 52%,#1c2763 100%);
+  border:1px solid rgba(255,216,102,.42);
+  box-shadow:0 18px 42px rgba(0,0,0,.38),0 1px 0 rgba(255,255,255,.20) inset;
+  transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s ease,border-color .28s ease;
+}
+.bank-card::before{
+  content:"";position:absolute;top:-55px;right:-45px;width:170px;height:170px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,216,102,.28),transparent 70%);
+  pointer-events:none;
+}
+.bank-card::after{
+  content:"";position:absolute;bottom:-60px;left:-35px;width:160px;height:160px;border-radius:50%;
+  background:radial-gradient(circle,rgba(48,229,255,.22),transparent 70%);
+  pointer-events:none;
+}
+.bank-card:hover{
+  transform:translateY(-3px);
+  border-color:rgba(255,222,115,.68);
+  box-shadow:0 22px 48px rgba(0,0,0,.44),0 0 28px rgba(255,212,90,.16);
+}
+.bank-card-top{
+  position:relative;z-index:1;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;
+}
+.bank-brand{display:flex;align-items:center;gap:10px}
+.bank-chip{
+  width:38px;height:28px;border-radius:7px;
+  background:linear-gradient(135deg,#ffe27a,#d4982a 55%,#fff1b5);
+  border:1px solid rgba(255,255,255,.45);
+  box-shadow:0 3px 10px rgba(0,0,0,.28);
+  position:relative;
+}
+.bank-chip::after{
+  content:"";position:absolute;inset:5px;border:1px solid rgba(90,56,0,.38);border-radius:3px;
+}
+.bank-name-wrap strong{display:block;font-size:15px;font-weight:800;color:#fff;letter-spacing:.3px}
+.bank-name-wrap span{display:block;font-size:11px;color:#b8d2f5;font-weight:600}
+.bank-badge{
+  padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800;
+  color:#081a3a;background:linear-gradient(135deg,var(--gold),#ffea9e);
+  box-shadow:0 4px 14px rgba(255,212,90,.28);
+}
+.bank-acc-row{
+  position:relative;z-index:1;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;
+  padding:12px 14px;border-radius:14px;
+  background:rgba(4,14,34,.48);
+  border:1px solid rgba(255,255,255,.12);
+  margin-bottom:14px;
+}
+.bank-acc-label{font-size:10px;color:#93b4de;text-transform:uppercase;letter-spacing:.7px;margin-bottom:2px}
+.bank-acc-number{
+  font-family:'Plus Jakarta Sans','Courier New',monospace;
+  font-size:clamp(18px,3.6vw,22px);
+  font-weight:800;
+  letter-spacing:2px;
+  color:#ffe27a;
+  text-shadow:0 0 18px rgba(255,216,102,.25);
+}
+.bank-copy-btn{
+  border:0;border-radius:11px;padding:9px 14px;cursor:pointer;
+  font-size:12px;font-weight:800;display:inline-flex;align-items:center;gap:6px;
+  color:#081834;background:linear-gradient(135deg,#ffd95e,#ffb72b);
+  box-shadow:0 6px 18px rgba(255,183,43,.28);
+  transition:all .22s cubic-bezier(.22,1,.36,1);
+}
+.bank-copy-btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.bank-copy-btn:active{transform:scale(.96)}
+.bank-copy-btn.copied{
+  background:linear-gradient(135deg,#10c98a,#2cf0b2);
+  color:#04241a;
+  box-shadow:0 6px 20px rgba(24,211,158,.38);
+}
+.bank-card-footer{
+  position:relative;z-index:1;
+  display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:10px;
+}
+.bank-holder-label{font-size:10px;color:#93b4de;letter-spacing:.5px}
+.bank-holder-name{font-size:14px;font-weight:800;color:#fff;letter-spacing:.5px}
+.bank-branch-tag{font-size:11px;color:#cbe0ff;background:rgba(255,255,255,.08);padding:4px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.12)}
+
+/* Sleek Floating Toast Notification */
+.kls-toast{
+  position:fixed;left:50%;bottom:26px;z-index:3500;
+  transform:translate(-50%,24px);opacity:0;pointer-events:none;
+  display:inline-flex;align-items:center;gap:9px;
+  padding:11px 20px;border-radius:999px;
+  background:linear-gradient(135deg,rgba(8,29,64,.96),rgba(11,56,82,.96));
+  border:1px solid rgba(24,211,158,.58);
+  color:#d9fff1;font-size:13px;font-weight:700;
+  box-shadow:0 16px 40px rgba(0,0,0,.48),0 0 24px rgba(24,211,158,.24);
+  backdrop-filter:blur(14px);
+  transition:opacity .28s ease,transform .32s cubic-bezier(.22,1,.36,1);
+}
+.kls-toast.show{opacity:1;transform:translate(-50%,0)}
+.kls-toast i{color:#29f0b0;font-size:15px}
+
+@media(prefers-reduced-motion:reduce){
+  body::before,body::after,.card,.pdf-card,.image-card,.form-container.active{animation:none !important}
+}
 </style>
 </head>
 <body>
@@ -256,7 +551,8 @@ body{background:radial-gradient(circle at 8% 12%,rgba(0,183,255,.25),transparent
     <div class="notice-text">
       <strong>ඔබේ පැනලය අක්‍රීය වෙලාද</strong>
       <span>වලන්ගු කාල සීමාව අවසන් වු පසු ඔබේ ගිණුම ස්වයංක්‍රීයවම ක්‍රියා විරහිත වෙයි. සේවා ගාස්තු ලෙස රුපියල් 500ක් හෝ කැමති මුදලක් ගෙවා රිසිට් පත වට්සැප් එවන්න. මුදල් ගෙවන තැන දුරකථන අංකය ටයිප් කරන්න. ක්ෂණික සක්‍රිය කිරීම් සදහා නෝමල් කෝල් එකක් ගන්න. 0777325563 (දම්මික ක්‍රිෂාන්ත දිසානායක-ආඩිඅම්බලම) ❤️</span>
-      <strong>HNB-Katunayake - 049020288036 - DMDK DISSANAYAKA</strong>
+      <strong>HNB-Katunayake - 049020288036 - DMDK DISSANAYAKA <button type="button" class="notice-copy-pill" onclick="copyToClipboard('049020288036', this)"><i class="fas fa-copy"></i> පිටපත් කරන්න</button></strong>
+      <strong>2026-12-30 දිනෙන් පසු කාලය සදහා මුදල් ගෙවීමෙන් වලකින්න. 2026-12-30 දිනෙන් පසු මෙම පැනලය ක්‍රියා විරහිත කරනු ලැබේ.</strong>
       <strong>මෙම ප්‍රතිපල සටහන් සදහා ලොතරයි මණ්ඩල හෝ මා විසින් වග කියනු නොලැබේ. ප්‍රසිද්ධියට පත් කිරීමට පෙර නිරවද්‍යතාවය පරික්ෂා කර ගන්න</strong>
     </div>
     <button class="notice-close" onclick="document.getElementById('welcomeNotice').remove()" aria-label="Close">
@@ -273,15 +569,15 @@ body{background:radial-gradient(circle at 8% 12%,rgba(0,183,255,.25),transparent
     </div>
     <div id="loginForm" class="form-container active">
       <div class="input-field"><label><i class="fas fa-phone"></i> දුරකථන අංකය</label><input type="tel" id="loginPhone" placeholder="077XXXXXXX" autocomplete="off"><div class="hint">📱 ඔබගේ දුරකථන අංකය ඇතුලත් කරන්න</div></div>
-      <div class="input-field"><label><i class="fas fa-lock"></i> මුරපදය <span style="font-weight:normal;font-size:11px;">(විකල්ප)</span></label><input type="password" id="loginPassword" placeholder="ඔබගේ මුරපදය"></div>
+      <div class="input-field"><label><i class="fas fa-lock"></i> මුරපදය <span style="font-weight:normal;font-size:11px;">(විකල්ප)</span></label><div class="password-wrapper"><input type="password" id="loginPassword" placeholder="ඔබගේ මුරපදය"><button type="button" class="toggle-password-btn" onclick="togglePassword('loginPassword', this)" aria-label="මුරපදය පෙන්වන්න"><i class="fas fa-eye"></i></button></div></div>
       <button class="btn" onclick="login()"><i class="fas fa-arrow-right-to-bracket"></i> පිවිසෙන්න</button>
       <div id="loginMessage"></div>
     </div>
     <div id="registerForm" class="form-container">
       <div class="input-field"><label><i class="fas fa-phone"></i> දුරකථන අංකය</label><input type="tel" id="regPhone" placeholder="077XXXXXXX"></div>
       <div class="input-field"><label><i class="fas fa-user"></i> සම්පූර්ණ නම</label><input type="text" id="regFullName" placeholder="ඔබගේ සම්පූර්ණ නම"></div>
-      <div class="input-field"><label><i class="fas fa-lock"></i> පාස්වොර්ඩ් එකක් යොදන්න</label><input type="password" id="regPassword" placeholder="පාස්වොර්ඩ් එක (අකුරු 6ක් හෝ වැඩි)"><div class="hint">Android App එකෙන් පිවිසීම සඳහාද මෙම මුරපදය භාවිතා වේ</div></div>
-      <div class="input-field"><label><i class="fas fa-check-circle"></i>එම පාස්වොර්ඩ් එක නැවත යොදන්න</label><input type="password" id="regConfirmPassword" placeholder="පාස්වොර්ඩ් එක නැවත ඇතුලත් කරන්න"></div>
+      <div class="input-field"><label><i class="fas fa-lock"></i> පාස්වොර්ඩ් එකක් යොදන්න</label><div class="password-wrapper"><input type="password" id="regPassword" placeholder="පාස්වොර්ඩ් එක (අකුරු 6ක් හෝ වැඩි)"><button type="button" class="toggle-password-btn" onclick="togglePassword('regPassword', this)" aria-label="මුරපදය පෙන්වන්න"><i class="fas fa-eye"></i></button></div><div class="hint">Android App එකෙන් පිවිසීම සඳහාද මෙම මුරපදය භාවිතා වේ</div></div>
+      <div class="input-field"><label><i class="fas fa-check-circle"></i>එම පාස්වොර්ඩ් එක නැවත යොදන්න</label><div class="password-wrapper"><input type="password" id="regConfirmPassword" placeholder="පාස්වොර්ඩ් එක නැවත ඇතුලත් කරන්න"><button type="button" class="toggle-password-btn" onclick="togglePassword('regConfirmPassword', this)" aria-label="මුරපදය පෙන්වන්න"><i class="fas fa-eye"></i></button></div></div>
       <button class="btn" onclick="register()"><i class="fas fa-user-plus"></i> ලියාපදිංචි වන්න</button>
       <div id="registerMessage"></div>
     </div>
@@ -294,7 +590,32 @@ body{background:radial-gradient(circle at 8% 12%,rgba(0,183,255,.25),transparent
     <div id="subscriptionInfo" class="subscription-card"></div>
     <div id="paymentSection" style="display:none;">
       <div class="payment-instructions"><h4><i class="fas fa-circle-info"></i> ගිණුම සක්‍රීය කර ගැනීමට</h4><p>📄 මාසික ගාස්තුව <strong>රු. 500/=</strong></p>
-      <div class="bank-details"><p><i class="fas fa-building"></i> <strong>බැංකුව:</strong> HNB</p><p><i class="fas fa-user"></i> <strong>ගිණුම් හිමි නම:</strong> DMDK Dissanayaka</p><p><i class="fas fa-hashtag"></i> <strong>ගිණුම් අංකය:</strong> 049020288036 <button class="copy-btn" onclick="copyToClipboard('049020288036')"><i class="fas fa-copy"></i> පිටපත් කරන්න</button></p></div>
+      <div class="bank-card">
+        <div class="bank-card-top">
+          <div class="bank-brand">
+            <div class="bank-chip" aria-hidden="true"></div>
+            <div class="bank-name-wrap">
+              <strong>HNB BANK</strong>
+              <span>Hatton National Bank</span>
+            </div>
+          </div>
+          <span class="bank-badge">රු. 500 / මාසය</span>
+        </div>
+        <div class="bank-acc-row">
+          <div>
+            <div class="bank-acc-label">ගිණුම් අංකය • Account Number</div>
+            <div class="bank-acc-number">0490 2028 8036</div>
+          </div>
+          <button type="button" class="bank-copy-btn" onclick="copyToClipboard('049020288036', this)"><i class="fas fa-copy"></i> පිටපත් කරන්න</button>
+        </div>
+        <div class="bank-card-footer">
+          <div>
+            <div class="bank-holder-label">ගිණුම් හිමි නම • Account Holder</div>
+            <div class="bank-holder-name">DMDK DISSANAYAKA</div>
+          </div>
+          <span class="bank-branch-tag"><i class="fas fa-location-dot"></i> Katunayake</span>
+        </div>
+      </div>
       <p><i class="fas fa-envelope"></i> ගෙවීමෙන් පසු පහත තොරතුරු ඇතුලත් කරන්න:</p></div>
       <div class="input-field"><label><i class="fas fa-credit-card"></i> ගෙවූ මුදල (රු.)</label><input type="number" id="paymentAmount" value="500"></div>
       <div class="input-field"><label><i class="fas fa-calendar"></i> ගෙවූ දිනය</label><input type="date" id="paymentDate"></div>
@@ -338,6 +659,8 @@ body{background:radial-gradient(circle at 8% 12%,rgba(0,183,255,.25),transparent
     <small>කරුණාකර මොහොතක් රැඳී සිටින්න</small>
   </div>
 </div>
+
+<div id="klsToast" class="kls-toast" role="status" aria-live="polite"><i class="fas fa-circle-check"></i><span id="klsToastText">පිටපත් විය! ✓</span></div>
 
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
@@ -851,7 +1174,64 @@ body{background:radial-gradient(circle at 8% 12%,rgba(0,183,255,.25),transparent
         async function getUserIP() { try { const res = await fetch('https://api.ipify.org?format=json'); const data = await res.json(); return data.ip; } catch(e) { return 'unknown'; } }
         function getDeviceInfo() { const ua = navigator.userAgent; if (ua.includes('iPhone')) return 'iPhone'; if (ua.includes('Android')) return 'Android Phone'; if (ua.includes('Windows')) return 'Windows PC'; if (ua.includes('Mac')) return 'Mac Computer'; return 'Unknown Device'; }
         function getDeviceFingerprint() { const ua = navigator.userAgent, scr = `${window.screen.width}x${window.screen.height}x${window.screen.colorDepth}`, timezone = Intl.DateTimeFormat().resolvedOptions().timeZone, language = navigator.language; return btoa(unescape(encodeURIComponent(`${ua}|${scr}|${timezone}|${language}`))).substring(0, 50); }
-        function copyToClipboard(text) { navigator.clipboard.writeText(text); alert('✅ පිටපත් කරන ලදී!'); }
+        let klsToastTimer = null;
+        function showToast(message) {
+            const toast = document.getElementById('klsToast');
+            const textEl = document.getElementById('klsToastText');
+            if (!toast || !textEl) return;
+            textEl.textContent = message;
+            toast.classList.add('show');
+            if (klsToastTimer) clearTimeout(klsToastTimer);
+            klsToastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+        }
+
+        window.togglePassword = function(inputId, btn) {
+            const input = document.getElementById(inputId);
+            if (!input) return;
+            const isHidden = input.type === 'password';
+            input.type = isHidden ? 'text' : 'password';
+            if (btn) {
+                btn.classList.toggle('visible', isHidden);
+                btn.setAttribute('aria-label', isHidden ? 'මුරපදය සඟවන්න' : 'මුරපදය පෙන්වන්න');
+                const icon = btn.querySelector('i');
+                if (icon) {
+                    icon.classList.toggle('fa-eye', !isHidden);
+                    icon.classList.toggle('fa-eye-slash', isHidden);
+                }
+            }
+        };
+
+        window.copyToClipboard = async function(text, btn) {
+            try {
+                if (navigator.clipboard && window.isSecureContext) {
+                    await navigator.clipboard.writeText(text);
+                } else {
+                    const ta = document.createElement('textarea');
+                    ta.value = text;
+                    ta.style.position = 'fixed';
+                    ta.style.opacity = '0';
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(ta);
+                }
+            } catch (e) {
+                console.warn('Clipboard copy fallback:', e);
+            }
+
+            showToast(`පිටපත් විය! ✓ (${text})`);
+
+            if (btn) {
+                if (!btn.dataset.origHtml) btn.dataset.origHtml = btn.innerHTML;
+                btn.classList.add('copied');
+                btn.innerHTML = '<i class="fas fa-check"></i> පිටපත් විය! ✓';
+                if (btn._copyResetTimer) clearTimeout(btn._copyResetTimer);
+                btn._copyResetTimer = setTimeout(() => {
+                    btn.classList.remove('copied');
+                    btn.innerHTML = btn.dataset.origHtml;
+                }, 2200);
+            }
+        };
         window.switchTab = function(tab) { document.querySelectorAll('.tab').forEach(t => t.classList.remove('active')); document.querySelectorAll('.form-container').forEach(f => f.classList.remove('active')); if(tab === 'login') { document.querySelector('.tab:first-child').classList.add('active'); document.getElementById('loginForm').classList.add('active'); } else { document.querySelector('.tab:last-child').classList.add('active'); document.getElementById('registerForm').classList.add('active'); } };
         function generateRegistrationNo() { return 'KLSC' + Math.floor(Math.random() * 10000).toString().padStart(4, '0'); }
 
